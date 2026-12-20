@@ -1,0 +1,90 @@
+# Each KRI: what it measures, how, the limits, who owns it and why it matters.
+# direction: "up" means higher is worse; "down" means lower is worse.
+- id: KRI-01
+  name: Backlog de alertas com mais de 30 dias
+  definition: Alertas abertos há mais de 30 dias sobre o total de alertas abertos no fim do mês
+  numerator: alerts_open_over_30d
+  denominator: alerts_open
+  unit: pct
+  direction: up
+  green: 10
+  red: 25
+  owner: Coordenação de monitoramento
+  why: A análise deve terminar em até 45 dias da seleção (Circular BCB 3.978, art. 43)
+- id: KRI-02
+  name: Alertas fechados fora do prazo de 45 dias
+  definition: Alertas fechados no mês com análise acima de 45 dias sobre os alertas fechados
+  numerator: alerts_closed_late
+  denominator: alerts_closed
+  unit: pct
+  direction: up
+  green: 0.5
+  red: 2
+  owner: Coordenação de monitoramento
+  why: Prazo regulatório de análise (art. 43, §1)
+- id: KRI-03
+  name: Comunicações ao Coaf no prazo
+  definition: Comunicações feitas até o dia útil seguinte à decisão sobre o total de comunicações
+  numerator: coaf_on_time
+  denominator: coaf_reports
+  unit: pct
+  direction: down
+  green: 99
+  red: 95
+  owner: Oficial de PLD
+  why: Prazo de comunicação (art. 48, §2)
+- id: KRI-04
+  name: Taxa de conversão de alertas em comunicação
+  definition: Comunicações ao Coaf sobre alertas fechados no mês
+  numerator: coaf_reports
+  denominator: alerts_closed
+  unit: pct
+  direction: down
+  green: 4
+  red: 1.5
+  owner: Time de regras de monitoramento
+  why: Conversão muito baixa indica regras mal calibradas e fila cheia de ruído
+- id: KRI-05
+  name: Erro crítico no QA de casos
+  definition: Casos revisados pelo QA com ao menos um erro crítico sobre os casos revisados
+  numerator: qa_critical_errors
+  denominator: qa_reviewed
+  unit: pct
+  direction: up
+  green: 2
+  red: 5
+  owner: Qualidade (QA)
+  why: Erro crítico é decisão errada ou sem fundamentação no dossiê (art. 48, §1)
+- id: KRI-06
+  name: Revisões de EDD vencidas
+  definition: Clientes de alto risco com revisão periódica vencida sobre os clientes de alto risco
+  numerator: edd_overdue
+  denominator: high_risk_customers
+  unit: pct
+  direction: up
+  green: 3
+  red: 8
+  owner: KYC
+  why: Abordagem baseada em risco exige revisão mais frequente dos clientes de maior risco
+- id: KRI-07
+  name: Alertas de sanções sem tratamento em 24 horas
+  definition: Possíveis matches de listas de sanções abertos há mais de 24 horas sobre o total do mês
+  numerator: sanctions_over_24h
+  denominator: sanctions_hits
+  unit: pct
+  direction: up
+  green: 1
+  red: 5
+  owner: Screening
+  why: Sanção precisa de bloqueio imediato; atraso é exposição direta
+- id: KRI-08
+  name: Falso positivo no screening de sanções
+  definition: Possíveis matches descartados como homônimos sobre o total de possíveis matches
+  numerator: sanctions_false_positive
+  denominator: sanctions_hits
+  unit: pct
+  direction: up
+  green: 98.8
+  red: 99.5
+  owner: Screening
+  why: Acima disso, a fila cresce e o risco de deixar passar um match real aumenta
